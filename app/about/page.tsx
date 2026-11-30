@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Pic from "@/components/Pic";
 import { firm, history, people, prequalifications, associations, clients, award, careers } from "@/lib/site";
@@ -9,7 +10,7 @@ export const metadata = meta("About", "Founded in 1994 by Kevin J. Loftus. Heavy
 export default function About() {
   return (
     <>
-      <PageHead title={`Since ${firm.founded}`} lede="Founded to take on difficult, heavily engineered projects that call for innovative and aggressive approaches. Based in King of Prussia, Pennsylvania." photo={role.aboutHero} />
+      <PageHead title={`Since ${firm.founded}`} line={firm.tagline} lede="Founded to take on difficult, heavily engineered projects that call for innovative and aggressive approaches. Based in King of Prussia, Pennsylvania." photo={role.aboutHero} />
 
       <section className="section">
         <div className="wrap grid gap-10 lg:grid-cols-12">
@@ -50,6 +51,7 @@ export default function About() {
               </li>
             ))}
           </ul>
+          <Link href="/team" className="link mt-10 inline-block font-[family-name:var(--display)]">The full team</Link>
         </div>
       </section>
 
