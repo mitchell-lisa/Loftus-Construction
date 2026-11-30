@@ -30,7 +30,7 @@ export const addressLine = `${firm.street}, ${firm.city}, ${firm.state} ${firm.z
 
 export const history = [
   { year: "1994", title: "Founded", text: "Kevin J. Loftus founded the firm to take on difficult, heavily engineered projects that call for innovative and aggressive approaches. Early work included the Exton Bypass and the reconstruction of the Philadelphia Art Museum steps." },
-  { year: "1997", title: "Prequalified in two states", text: "Carmen J. Valerio, PE joined to run operations, and the firm gained prequalification from PennDOT and NJDOT, opening the markets it works in today." },
+  { year: "1997", title: "Prequalified in two states", text: "The firm gained prequalification from PennDOT and NJDOT, opening the markets it works in today." },
   { year: "2015", title: "Country Lakes Dam", text: "Dams 1 and 3 in Pemberton Township reopened to traffic, finished ahead of schedule despite contract changes, weather and flooding." },
   { year: "2016", title: "41st Street reopens", text: "The two span steel bridge over Amtrak and SEPTA opened after 18 months of construction and almost twenty years closed to traffic." },
   { year: "2019", title: "ASHE Project of the Year", text: "The SR 13 masonry arch rehabilitation, part of the Group T contract, won the ASHE Delaware Valley Section award for projects of $10 million and under." },
@@ -38,9 +38,8 @@ export const history = [
 ];
 
 export const people = [
-  { name: "Kevin J. Loftus", role: "Founder", text: "Founded the firm in 1994 after several years on heavy construction in the Delaware Valley and the Washington metropolitan area. Drexel University, 1987. Certified Design-Build Professional, DBIA." },
-  { name: "Carmen J. Valerio, PE", role: "Operations, since 1997", text: "Fifteen years on large regional heavy civil work before joining. Penn State, 1979. Licensed Professional Engineer, responsible for operations, jobsite safety and the equipment fleet." },
-  { name: "Jeffrey D. Given, PE", role: "Procurement, since 1997", text: "Joined as a Drexel student and worked as field engineer, project engineer, project manager and estimator. PE in Pennsylvania and New Jersey, Drexel MBA, Certified Design-Build Professional." },
+  { name: "Kevin J. Loftus", role: "President", text: "Founded the firm in 1994 after several years on heavy construction in the Delaware Valley and the Washington metropolitan area. Drexel University, 1987. Certified Design-Build Professional, DBIA." },
+  { name: "Jeffrey Given, PE", role: "Vice President", text: "Joined as a Drexel student and worked as field engineer, project engineer, project manager and estimator. PE in Pennsylvania and New Jersey, Drexel MBA, Certified Design-Build Professional." },
 ];
 
 // Team page: names and titles from the LCI Staff list Kevin sent on 2026-11-30.
