@@ -19,10 +19,12 @@
 .header-nav, .menu-btn, .btn, .chip, .filter-label, .fact, .facts, .cap-jobs-h, .foot-h, .filter-count, .rtable th { font-family: var(--display); }
 .seq { position: relative; }
 .seq-stick { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: hidden; background: #0d0e0f; }
-.seq-frame { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1.1s ease, transform 6s cubic-bezier(.2,.7,.2,1); }
-.seq-frame.on { opacity: 1; transform: scale(1); }
-.seq-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,14,15,.86) 0%, rgba(13,14,15,.5) 38%, rgba(13,14,15,.05) 70%), linear-gradient(0deg, rgba(13,14,15,.6), rgba(13,14,15,0) 40%); }
-.seq-copy { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(28px, 5vw, 64px); }
+.seq-frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; z-index: 0; pointer-events: none; }
+.seq-frame.on { opacity: 1; z-index: 1; }
+.seq-frame img { transform: scale(1.04); animation: seqKen 28s ease-in-out alternate infinite; will-change: transform; }
+@keyframes seqKen { from { transform: scale(1.04); } to { transform: scale(1); } }
+.seq-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(13,14,15,.9) 0%, rgba(13,14,15,.58) 34%, rgba(13,14,15,.16) 62%, rgba(13,14,15,.22) 100%), linear-gradient(0deg, rgba(13,14,15,.78) 0%, rgba(13,14,15,.28) 36%, rgba(13,14,15,.12) 70%, rgba(13,14,15,.28) 100%); }
+.seq-copy { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(28px, 5vw, 64px); }
 .seq-title { font-size: clamp(40px, 6vw, 96px); max-width: 11ch; color: #f3f1ec; }
 .seq-stage { max-width: 520px; }
 .seq-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -63,8 +65,10 @@
   .seq-shade { background: linear-gradient(180deg, rgba(13,14,15,.78) 0%, rgba(13,14,15,.2) 26%, rgba(13,14,15,0) 42%, rgba(13,14,15,.6) 54%, #0d0e0f 61%, #0d0e0f 100%); }
 }
 }
-/* Loftus blue, taken from the logo (#0000C8). Deep blue for fields and buttons, a lifted blue for lines on charcoal. */
-:root { --brand: #0000c8; --brand-hover: #1414e0; --brand-hi: #7480ff; --accent: #0000c8; --accent-2: #1414e0; --on-accent: #ffffff; }
+/* Loftus blue from the logo. #0000C8 is for fills (call band, buttons, chips) with white type.
+   On charcoal it reads at about 1.5 to 1, so text and lines use a lighter tint of the same hue,
+   --brand-text / --brand-hi #8B95FF, which is at least 5.8 to 1 on panel and 6.5 to 1 on the page ground. */
+:root { --brand: #0000c8; --brand-hover: #1414e0; --brand-hi: #8b95ff; --brand-text: #8b95ff; --accent: #0000c8; --accent-2: #1414e0; --on-accent: #ffffff; }
 @layer components {
 ::selection { background: var(--brand); color: #fff; }
 :focus-visible { outline-color: var(--brand-hi); }
@@ -85,7 +89,11 @@
 .seq-speed > span:nth-child(2) { animation-delay: .12s; }
 .seq-speed > span:nth-child(3) { animation-delay: .24s; }
 @keyframes speedIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .seq-speed > span { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .seq-speed > span { animation: none; }
+  .seq-frame { transition: none; }
+  .seq-frame img { animation: none; transform: none; }
+}
 .seq-steps li.on, .seq-steps li.done { border-color: var(--brand-hi); }
 .seq-bar span { background: var(--brand-hi); }
 /* Blue band */

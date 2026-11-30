@@ -23,8 +23,7 @@ function Chips({ label, options, value, set }: { label: string; options: { key: 
 }
 
 const href = (r: Rec) => `/projects/${r.slug}`;
-const val = (r: Rec) => (r.value ? usd(r.value, r.approx) : "Not published");
-const yr = (r: Rec) => (r.year ? String(r.year) : "Undated");
+const yr = (r: Rec) => (r.year ? String(r.year) : "Further work");
 
 export default function RecordIndex({ variant }: { variant: Variant }) {
   const [type, setType] = useState("");
@@ -47,7 +46,7 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
     return record.filter((r) => (skip === "type" || !type || r.type === type) && (skip === "owner" || !owner || r.ownerGroup === owner) && (skip === "period" || !p || p.test(r)));
   };
   const typeOpts = recordTypes.map((t) => ({ key: t, label: t, n: base("type").filter((r) => r.type === t).length }));
-  const ownerOpts = ownerGroups.map((o) => ({ key: o, label: o, n: base("owner").filter((r) => r.ownerGroup === o).length }));
+  const ownerOpts = ownerGroups.map((o) => ({ key: o, label: o === "Not published" ? "Other" : o, n: base("owner").filter((r) => r.ownerGroup === o).length }));
   const periodOpts = periods.map((p) => ({ key: p.key, label: p.label, n: base("period").filter(p.test).length }));
 
   return (
@@ -89,10 +88,10 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
                 <tr key={r.slug}>
                   <td><Link href={href(r)} className="rlink">{r.name}</Link><span className="show-sm">{r.type}</span></td>
                   <td className="hide-sm">{r.type}</td>
-                  <td className="hide-sm">{r.owner ?? <span className="muted">Not published</span>}</td>
-                  <td className="hide-md">{r.location ?? <span className="muted">Not published</span>}</td>
-                  <td className="tnum">{r.year ?? <span className="muted">n/a</span>}</td>
-                  <td className="num tnum">{r.value ? usdShort(r.value, r.approx) : <span className="muted">n/a</span>}</td>
+                  <td className="hide-sm">{r.owner ?? ""}</td>
+                  <td className="hide-md">{r.location ?? ""}</td>
+                  <td className="tnum">{r.year ?? ""}</td>
+                  <td className="num tnum">{r.value ? usdShort(r.value, r.approx) : ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -102,7 +101,7 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
 
       {variant === "regions" ? (
         <div className="regions">
-          {[["PA", "Pennsylvania"], ["NJ", "New Jersey"], ["", "Location not published"]].map(([st, label]) => {
+          {[["PA", "Pennsylvania"], ["NJ", "New Jersey"], ["", "Other"]].map(([st, label]) => {
             const g = rows.filter((r) => (r.state ?? "") === st);
             if (!g.length) return null;
             return (
@@ -114,7 +113,7 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
                       <Link href={href(r)} className="region-row">
                         <span className="region-name">{r.name}</span>
                         <span className="region-meta">{[r.location, r.owner].filter(Boolean).join(", ") || r.type}</span>
-                        <span className="region-val tnum">{r.value ? usdShort(r.value, r.approx) : yr(r)}</span>
+                        <span className="region-val tnum">{r.value ? usdShort(r.value, r.approx) : ""}</span>
                       </Link>
                     </li>
                   ))}
@@ -129,15 +128,15 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
         <ol className="tl">
           {Array.from(new Set(rows.map(yr))).map((y) => (
             <li key={y} className="tl-year">
-              <h3 className="tl-y tnum">{y}</h3>
-              <ul>
+              <h3 className={`tl-y tnum${y === "Further work" ? " is-label" : ""}`}>{y}</h3>
+              <ul className="tl-rows">
                 {rows.filter((r) => yr(r) === y).map((r) => (
                   <li key={r.slug}>
                     <Link href={href(r)} className="tl-row">
                       <span className="tl-name">{r.name}</span>
                       <span className="tl-meta">{[r.type, r.owner, r.location].filter(Boolean).join(" / ")}</span>
                       {r.note ? <span className="tl-note">{r.note}</span> : null}
-                      <span className="tl-val tnum">{val(r)}</span>
+                      {r.value ? <span className="tl-val tnum">{usd(r.value, r.approx)}</span> : null}
                     </Link>
                   </li>
                 ))}
@@ -155,9 +154,9 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
                 <span className="ledger-name">{r.name}</span>
                 <span className="ledger-meta">
                   <span>{r.type}</span>
-                  <span>{r.owner ?? "Owner not published"}</span>
-                  <span>{r.when ?? yr(r)}</span>
-                  <span className="tnum">{val(r)}</span>
+                  {r.owner ? <span>{r.owner}</span> : null}
+                  <span>{r.when ?? (r.year ? String(r.year) : "")}</span>
+                  {r.value ? <span className="tnum">{usd(r.value, r.approx)}</span> : null}
                 </span>
               </Link>
             </li>
@@ -173,8 +172,8 @@ export default function RecordIndex({ variant }: { variant: Variant }) {
                 <span className="rcard-type">{r.type}</span>
                 <span className="rcard-name">{r.name}</span>
                 <span className="rcard-foot">
-                  <span>{r.location ?? r.owner ?? "Location not published"}</span>
-                  <span className="tnum">{r.value ? usdShort(r.value, r.approx) : yr(r)}</span>
+                  <span>{r.location ?? r.owner ?? ""}</span>
+                  <span className="tnum">{r.value ? usdShort(r.value, r.approx) : (r.year ? String(r.year) : "")}</span>
                 </span>
               </Link>
             </li>

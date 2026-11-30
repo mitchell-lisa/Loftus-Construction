@@ -21,10 +21,10 @@ export default function RecordPage({ r }: { r: Rec }) {
           {r.note ? <p className="lede mt-8 max-w-[38ch]" data-reveal>{r.note}</p> : null}
         </div>
         <dl className="facts lg:col-span-4 lg:pt-16">
-          {rows.map(([k, v]) => (
+          {rows.filter(([, v]) => v).map(([k, v]) => (
             <div key={k} className="fact">
               <dt>{k}</dt>
-              <dd className={v ? "" : "muted"}>{v ?? "Not published"}</dd>
+              <dd>{v}</dd>
             </div>
           ))}
         </dl>

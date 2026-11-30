@@ -165,7 +165,7 @@ export const ownerGroups = ["PennDOT", "PA Turnpike", "City of Philadelphia", "M
 export const periods = [
   { key: "2020s", label: "2020s", test: (r: Rec) => (r.year ?? 0) >= 2020 },
   { key: "2015-2019", label: "2015 to 2019", test: (r: Rec) => (r.year ?? 0) >= 2015 && (r.year ?? 0) < 2020 },
-  { key: "undated", label: "Undated", test: (r: Rec) => r.year === null },
+  { key: "undated", label: "Further work", test: (r: Rec) => r.year === null },
 ];
 
 export function usd(v: number, approx = false) {

@@ -8,7 +8,7 @@ import { photo } from "@/lib/photos";
 function Facts({ s }: { s: Study }) {
   return (
     <dl className="facts">
-      {s.facts.map((f) => (
+      {s.facts.filter((f) => f.value && f.value !== "Not published").map((f) => (
         <div key={f.label} className="fact">
           <dt>{f.label}</dt>
           <dd>{f.value}</dd>
