@@ -40,7 +40,7 @@ export default function About() {
         <div className="wrap">
           <div className="grid gap-6 lg:grid-cols-12">
             <h2 className="h1 lg:col-span-5" data-reveal>Leadership</h2>
-            <p className="lede lg:col-span-6 lg:col-start-7" data-reveal>Engineers who build. Two of the three hold PE licenses, and two are certified Design-Build Professionals.</p>
+            <p className="lede lg:col-span-6 lg:col-start-7" data-reveal>Engineers who build. One holds a PE license, and both are certified Design-Build Professionals.</p>
           </div>
           <ul className="people mt-12 lg:mt-16">
             {people.map((p) => (
