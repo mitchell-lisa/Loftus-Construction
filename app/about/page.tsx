@@ -10,7 +10,7 @@ export const metadata = meta("About", "Founded in 1994 by Kevin J. Loftus. Heavy
 export default function About() {
   return (
     <>
-      <PageHead title={`Since ${firm.founded}`} lede="Founded to take on difficult, heavily engineered projects that call for innovative and aggressive approaches. Based in King of Prussia, Pennsylvania." photo={role.aboutHero} />
+      <PageHead title={`Since ${firm.founded}`} line={firm.tagline} lede="Founded to take on difficult, heavily engineered projects that call for innovative and aggressive approaches. Based in King of Prussia, Pennsylvania." photo={role.aboutHero} />
 
       <section className="section">
         <div className="wrap grid gap-10 lg:grid-cols-12">
