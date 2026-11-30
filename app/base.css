@@ -104,7 +104,7 @@ a:hover .pic-frame img { transform: scale(1.03); }
 @media (min-width: 900px) { .history-row { grid-template-columns: 180px 300px 1fr; align-items: baseline; } }
 .history-year { font-family: var(--display); font-weight: var(--dw); font-size: clamp(36px, 4vw, 56px); line-height: 1; color: var(--accent); }
 .people { display: grid; gap: 0; border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .people { grid-template-columns: repeat(3, 1fr); gap: 48px; border-top: 0; } .person { border-top: 1px solid var(--line); } }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(2, 1fr); gap: 48px; border-top: 0; } .person { border-top: 1px solid var(--line); } }
 .person { padding: 28px 0; border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) { .person { border-bottom: 0; } }
 .person-role { margin-top: 6px; color: var(--muted); }
