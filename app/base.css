@@ -224,4 +224,18 @@ a:hover .pic-frame img { transform: scale(1.03); }
 .legal-title { max-width: 14ch; }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
+
+/* Team roster: typographic, works at any size */
+.team-section { padding-top: clamp(40px, 5vw, 72px); }
+.team-roster { display: grid; gap: clamp(48px, 7vw, 96px); }
+@media (min-width: 1024px) { .team-roster { grid-template-columns: 1.35fr 1fr; gap: 80px; align-items: start; } }
+.team-group-h { font-family: var(--display); font-weight: var(--dw); letter-spacing: var(--dls); font-size: clamp(19px, 1.5vw, 23px); line-height: 1.2; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong, var(--line)); }
+.team-row { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 640px) { .team-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 24px; align-items: baseline; } }
+.team-name { font-family: var(--display); font-weight: var(--dw); letter-spacing: var(--dls); line-height: 1.15; font-size: 18px; color: var(--head); text-wrap: balance; }
+.team-title { color: var(--muted); font-size: 16px; }
+.brand-line { font-family: var(--display); font-weight: var(--dw); letter-spacing: var(--dls); line-height: 1.2; font-size: clamp(16px, 1.5vw, 20px); color: var(--head); text-wrap: balance; }
+.page-brand { margin-top: 18px; max-width: 16em; }
+.foot-brand { margin-top: 22px; max-width: 14em; }
+
 }

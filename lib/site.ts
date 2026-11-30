@@ -23,6 +23,7 @@ export const firm = {
     "The purpose of Loftus Construction, Inc. is to complete difficult heavy construction projects, in a safe and timely fashion, and to provide a superior product to the client.",
   missionTail:
     "The short-term success of Loftus is attributable to the company's ability to constantly search for long-term success.",
+  tagline: "Building Bridges to the Future Since 1994",
 };
 
 export const addressLine = `${firm.street}, ${firm.city}, ${firm.state} ${firm.zip}`;
@@ -41,6 +42,40 @@ export const people = [
   { name: "Carmen J. Valerio, PE", role: "Operations, since 1997", text: "Fifteen years on large regional heavy civil work before joining. Penn State, 1979. Licensed Professional Engineer, responsible for operations, jobsite safety and the equipment fleet." },
   { name: "Jeffrey D. Given, PE", role: "Procurement, since 1997", text: "Joined as a Drexel student and worked as field engineer, project engineer, project manager and estimator. PE in Pennsylvania and New Jersey, Drexel MBA, Certified Design-Build Professional." },
 ];
+
+// Team page: names and titles from the LCI Staff list Kevin sent on 2026-11-30.
+// Headshots can be added later as /public/images/team/<file> on each person via `photo`.
+export const teamGroups: { name: string; people: { name: string; title: string; photo?: string }[] }[] = [
+  {
+    name: "Operations",
+    people: [
+      { name: "Kevin J. Loftus", title: "President" },
+      { name: "Jeffrey Given, PE", title: "Vice President" },
+      { name: "Sabrina Villanti", title: "Sr. Project Manager" },
+      { name: "Matthew Mazalewski, PE", title: "Sr. Project Manager" },
+      { name: "Joseph Serluco", title: "General Superintendent" },
+      { name: "Daniel Nomie, PE", title: "Project Manager" },
+      { name: "Steve Benner", title: "Project Manager" },
+      { name: "Matthew Brumfield", title: "Project Manager" },
+      { name: "Kyle Snyder", title: "Sr. Project Engineer" },
+      { name: "Albert Wolf", title: "Project Engineer" },
+      { name: "Daniel Gallmann", title: "Project Engineer" },
+      { name: "Amanda Leber", title: "Project Engineer" },
+      { name: "Ryan Loftus", title: "Project Administrator" },
+    ],
+  },
+  {
+    name: "Administration and Finance",
+    people: [
+      { name: "Justin Platt, CPA", title: "Controller" },
+      { name: "Karin DiVece", title: "Office Manager" },
+      { name: "Brooze Zerbe", title: "Finance Manager" },
+      { name: "Karen Semko", title: "Administrative Assistant" },
+      { name: "Natalie Hagen", title: "Administrative Assistant" },
+    ],
+  },
+];
+export const team = teamGroups.flatMap((g) => g.people);
 
 export const prequalifications = [
   "Pennsylvania Department of Transportation",
@@ -273,6 +308,7 @@ export const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
