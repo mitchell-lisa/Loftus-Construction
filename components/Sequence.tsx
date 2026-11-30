@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { photo } from "@/lib/photos";
+import Speed from "./Speed";
 
 const stages = [
   { k: "brownsville-start-3450", date: "October 2024", title: "The old bridge", text: "Brownsville Road over Neshaminy Creek, debris packed against the pier." },
@@ -37,13 +38,16 @@ export default function Sequence() {
           const ph = photo(s.k);
           return (
             <div key={s.k} className={`seq-frame ${j === i ? "on" : ""}`} aria-hidden={j !== i}>
-              <Image src={ph.src} alt={ph.alt} fill priority={j < 2} sizes="100vw" quality={84} className="object-cover" />
+              <Image src={ph.src} alt={ph.alt} fill priority={j < 2} sizes="100vw" quality={85} className="object-cover" />
             </div>
           );
         })}
         <div className="seq-shade" />
         <div className="wrap seq-copy">
-          <h1 className="seq-title">Difficult heavy construction, since 1994.</h1>
+          <div>
+            <Speed className="speed-white seq-speed" />
+            <h1 className="seq-title">Difficult heavy construction, since 1994.</h1>
+          </div>
           <div className="seq-stage">
             <ol className="seq-steps">
               {stages.map((s, j) => (

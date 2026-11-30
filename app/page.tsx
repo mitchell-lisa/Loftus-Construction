@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Pic from "@/components/Pic";
 import Sequence from "@/components/Sequence";
+import Speed from "@/components/Speed";
 import { firm, record, studies, services, careers } from "@/lib/site";
 
 const byYear = [2026, 2025, 2019, 2018, 2017, 2016, 2015];
@@ -23,6 +24,7 @@ export default function Home() {
 
       <section className="section section-alt">
         <div className="wrap">
+          <Speed className="mb-8" />
           <h2 className="h1 max-w-[16ch]" data-reveal>From first price to final pour</h2>
           <div className="flow mt-14 lg:mt-20">
             {[
@@ -42,7 +44,7 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap grid gap-8 lg:grid-cols-12">
-          <h2 className="h1 lg:col-span-5" data-reveal>Year by year</h2>
+          <div className="lg:col-span-5"><Speed className="mb-8" /><h2 className="h1" data-reveal>Year by year</h2></div>
           <p className="lede lg:col-span-6 lg:col-start-7" data-reveal>The published record, newest first. Contracts named by Loftus or by the owners who awarded them.</p>
         </div>
         <ol className="wrap years mt-12 lg:mt-16">
@@ -89,13 +91,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-12">
-          <h2 className="h1 lg:col-span-6" data-reveal>Call the office</h2>
+      <section className="section section-brand">
+        <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6" data-reveal>
+            <Speed className="speed-white mb-8" />
+            <h2 className="h1">Call the office</h2>
+          </div>
           <div className="lg:col-span-5 lg:col-start-8" data-reveal>
             <a href={firm.phoneHref} className="contact-big block">{firm.phone}</a>
             <a href={`mailto:${firm.email}`} className="link mt-3 inline-block break-all">{firm.email}</a>
-            <div className="mt-8"><Link href="/contact" className="btn">Request a bid</Link></div>
+            <div className="mt-8"><Link href="/contact" className="btn btn-light">Request a bid</Link></div>
           </div>
         </div>
       </section>

@@ -1,17 +1,34 @@
 "use client";
-import { useState } from "react";
-import { capabilities } from "@/lib/site";
+import { capabilities, firm } from "@/lib/site";
 
-/** Preview only. Nothing is sent. */
+/** Opens the visitor's email with the request filled in, addressed to the office. No server, nothing stored. */
 export default function RfqForm() {
-  const [held, setHeld] = useState(false);
   return (
-    <form className="rfq" onSubmit={(e) => { e.preventDefault(); setHeld(true); }}>
+    <form
+      className="rfq"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const v = (k: string) => String(f.get(k) ?? "").trim();
+        const subject = `Bid request: ${v("type") || "Project"}${v("org") ? `, ${v("org")}` : ""}`;
+        const body = [
+          `Name: ${v("name")}`,
+          `Agency or company: ${v("org")}`,
+          `Phone: ${v("phone")}`,
+          `Email: ${v("email")}`,
+          `Project type: ${v("type")}`,
+          `Bid date: ${v("bid")}`,
+          "",
+          v("message"),
+        ].join("\n");
+        window.location.href = `mailto:${firm.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }}
+    >
       <div className="grid gap-5 sm:grid-cols-2">
-        {[["name", "Name", "text"], ["org", "Agency or company", "text"], ["phone", "Phone", "tel"], ["email", "Email", "email"]].map(([n, l, t]) => (
+        {[["name", "Name", "text", "name"], ["org", "Agency or company", "text", "organization"], ["phone", "Phone", "tel", "tel"], ["email", "Email", "email", "email"]].map(([n, l, t, ac]) => (
           <label key={n} className="field">
             <span>{l}</span>
-            <input name={n} type={t} autoComplete="off" />
+            <input name={n} type={t} autoComplete={ac} required={n === "name"} />
           </label>
         ))}
         <label className="field">
@@ -33,9 +50,7 @@ export default function RfqForm() {
         </label>
       </div>
       <button type="submit" className="btn mt-6">Send request</button>
-      <p className="mt-4 text-[14px] muted" aria-live="polite">
-        {held ? "Not sent. This preview form does not deliver. Call or email instead." : "Preview form. It does not send yet."}
-      </p>
+      <p className="mt-4 text-[14px] muted">Opens your email, addressed to {firm.email}.</p>
     </form>
   );
 }

@@ -37,9 +37,18 @@ export const history = [
 ];
 
 export const people = [
-  { name: "Kevin J. Loftus", role: "Founder", text: "Founded the firm in 1994 after several years on heavy construction in the Delaware Valley and the Washington metropolitan area. Drexel University, 1987. Certified Design-Build Professional, DBIA." },
+  { name: "Kevin J. Loftus", role: "President and CEO", text: "Founded the firm in 1994 after several years on heavy construction in the Delaware Valley and the Washington metropolitan area. Drexel University, 1987. Certified Design-Build Professional, DBIA." },
   { name: "Carmen J. Valerio, PE", role: "Operations, since 1997", text: "Fifteen years on large regional heavy civil work before joining. Penn State, 1979. Licensed Professional Engineer, responsible for operations, jobsite safety and the equipment fleet." },
   { name: "Jeffrey D. Given, PE", role: "Procurement, since 1997", text: "Joined as a Drexel student and worked as field engineer, project engineer, project manager and estimator. PE in Pennsylvania and New Jersey, Drexel MBA, Certified Design-Build Professional." },
+];
+
+// Team page: names and titles only until headshots arrive. Add a photo path (in /public/images/team) per person to show it.
+// Titles from the company's own team page and the 2026 services agreement. Ryan's title and the full roster need Loftus to confirm.
+export const team: { name: string; title: string | null; photo?: string }[] = [
+  { name: "Kevin J. Loftus", title: "President and CEO" },
+  { name: "Ryan Loftus", title: null },
+  { name: "Carmen J. Valerio, PE", title: "Vice President" },
+  { name: "Jeffrey D. Given, PE", title: "Director of Procurement" },
 ];
 
 export const prequalifications = [
@@ -273,6 +282,7 @@ export const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];

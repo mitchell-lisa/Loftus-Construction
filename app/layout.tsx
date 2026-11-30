@@ -9,16 +9,21 @@ import Reveal from "@/components/Reveal";
 import { schema } from "@/lib/schema";
 import { firm } from "@/lib/site";
 import { theme } from "@/lib/theme";
+import { live, siteUrl } from "@/lib/launch";
+import { ogImage } from "@/lib/meta";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${theme.host}`;
+const SITE_URL = siteUrl;
 
 export const viewport: Viewport = { themeColor: "#18191b" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${theme.host}`),
+  metadataBase: new URL(siteUrl),
   title: { default: `${firm.legalName} | Bridges and heavy civil construction since 1994`, template: `%s | ${firm.legalName}` },
   description: "Heavy civil engineers and contractors in King of Prussia, Pennsylvania, since 1994. Bridges, rehabilitation, retaining walls, foundations, culverts and dams.",
-  robots: { index: false, follow: false, nocache: true },
+  openGraph: { title: `${firm.legalName} | Bridges and heavy civil construction since 1994`, description: "Heavy civil engineers and contractors in King of Prussia, Pennsylvania, since 1994.", url: "/", siteName: firm.legalName, type: "website", locale: "en_US", images: [ogImage] },
+  twitter: { card: "summary_large_image", images: [ogImage.url] },
+  alternates: { canonical: "/" },
+  robots: live ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { firm, nav, prequalifications } from "@/lib/site";
 import { theme } from "@/lib/theme";
 import Logo from "./Logo";
+import { live } from "@/lib/launch";
 
 export default function Footer() {
   return (
@@ -41,7 +42,7 @@ export default function Footer() {
           <li><Link href="/terms" className="foot-link">Terms of Use</Link></li>
           <li><Link href="/accessibility" className="foot-link">Accessibility</Link></li>
         </ul>
-        <p>Design preview by MJL Collective. Not the live site.</p>
+        {live ? <p>Site by MJL Collective</p> : <p>Design preview by MJL Collective. Not the live site.</p>}
       </div>
     </footer>
   );

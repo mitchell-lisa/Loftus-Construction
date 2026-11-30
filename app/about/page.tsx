@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Pic from "@/components/Pic";
 import { firm, history, people, prequalifications, associations, clients, award, careers } from "@/lib/site";
@@ -50,6 +51,7 @@ export default function About() {
               </li>
             ))}
           </ul>
+          <Link href="/team" className="link mt-10 inline-block font-[family-name:var(--display)]">The full team</Link>
         </div>
       </section>
 
@@ -62,7 +64,7 @@ export default function About() {
           <div className="lg:col-span-6 lg:col-start-7 space-y-8" data-reveal>
             <div>
               <h3 className="h3">Owned at the top</h3>
-              <p className="mt-2">Jobsite safety sits with operations leadership,, together with the equipment fleet.</p>
+              <p className="mt-2">Jobsite safety sits with operations leadership, together with the equipment fleet.</p>
             </div>
             <div>
               <h3 className="h3">Trained from the first year</h3>

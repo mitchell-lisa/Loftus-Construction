@@ -35,6 +35,7 @@ const roles: Record<string, string[]> = {
   aboutSafety: ["brownsville-13", "brownsville-01", "brownsville-04"],
   careersHero: ["brownsville-01", "brownsville-04", "brownsville-18", "brownsville-13", "brownsville-19"],
   careersDetail: ["university-avenue-12", "university-avenue-13", "university-avenue-10", "university-avenue-11"],
+  teamHero: ["brownsville-19", "brownsville-13", "brownsville-04", "brownsville-01"],
   contact: ["st-peters-8", "st-peters-17", "brownsville-start-3435", "brownsville-22", "brownsville-02"],
 };
 export const role: Record<string, string | null> = {};
