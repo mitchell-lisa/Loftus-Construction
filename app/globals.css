@@ -116,3 +116,6 @@
 .nav-phone { border-color: var(--brand-hi) !important; }
 .nav-phone:hover { background: var(--brand); border-color: var(--brand) !important; color: #fff; }
 }
+
+.seq-frame .hero-open { object-position: 85% 50%; }
+@media (min-width: 640px) { .seq-frame .hero-open { object-position: 50% 0%; } }

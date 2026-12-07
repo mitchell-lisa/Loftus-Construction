@@ -4,6 +4,7 @@
 export type Photo = { src: string; alt: string; width: number; height: number };
 
 const dims: Record<string, [number, number]> = {
+  "chapman-road-8347": [2400, 1800],
   "brownsville-01": [2400, 1800],
   "brownsville-02": [2400, 1800],
   "brownsville-03": [2400, 1800],
@@ -94,6 +95,7 @@ const dims: Record<string, [number, number]> = {
 };
 
 const alts: Record<string, string> = {
+  "chapman-road-8347": "Crew tying rebar in the footing forms for the substructure at Chapman Road",
   "brownsville-01": "Concrete deck mid pour over the creek, with a box truck on the span and crew at the parapet forms",
   "brownsville-02": "Looking down the length of the new Brownsville Road deck between two wooded banks",
   "brownsville-03": "Fresh concrete on the deck, with the pump, crew and rebar along the edge",

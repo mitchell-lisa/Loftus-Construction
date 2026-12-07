@@ -6,7 +6,7 @@ import { photo } from "@/lib/photos";
 import Speed from "./Speed";
 
 const stages = [
-  { k: "brownsville-15", date: "April 2026", title: "The new span", text: "A concrete deck on piers, bank to bank." },
+  { k: "chapman-road-8347", date: "December 2025", title: "Substructure", text: "Crew tying rebar in the footing forms at Chapman Road." },
   { k: "brownsville-11", date: "April 23, 2026", title: "Deck pour", text: "Mixer, paver and crew working across the new span." },
   { k: "brownsville-untitled-04", date: "April 2025", title: "Demolition", text: "The old abutments come out beside the water." },
   { k: "brownsville-start-3450", date: "October 2024", title: "The old bridge", text: "Brownsville Road over Neshaminy Creek, debris packed against the pier." },
@@ -38,7 +38,7 @@ export default function Sequence() {
           const ph = photo(s.k);
           return (
             <div key={s.k} className={`seq-frame ${j === i ? "on" : ""}`} aria-hidden={j !== i}>
-              <Image src={ph.src} alt={j === i ? ph.alt : ""} fill priority sizes="100vw" quality={85} className="object-cover" />
+              <Image src={ph.src} alt={j === i ? ph.alt : ""} fill priority sizes="100vw" quality={85} className={`object-cover ${j === 0 ? "hero-open" : ""}`} />
             </div>
           );
         })}
