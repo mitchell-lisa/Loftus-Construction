@@ -68,7 +68,7 @@ export const teamGroups: { name: string; people: { name: string; title: string; 
     people: [
       { name: "Justin Platt, CPA", title: "Controller" },
       { name: "Karin DiVece", title: "Office Manager" },
-      { name: "Brooze Zerbe", title: "Finance Manager" },
+      { name: "Brooke Zerbe", title: "Finance Manager" },
       { name: "Karen Semko", title: "Administrative Assistant" },
       { name: "Natalie Hagen", title: "Administrative Assistant" },
     ],
