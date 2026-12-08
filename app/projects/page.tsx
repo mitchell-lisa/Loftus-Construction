@@ -5,7 +5,7 @@ import { studies } from "@/lib/site";
 import { covers } from "@/lib/alloc";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("Projects", "Bridges, masonry arches, walls and dams, year by year since 2015, plus three recent jobs in photographs.", "/projects");
+export const metadata = meta("Projects", "Bridges, masonry arches, walls and dams, year by year, plus three recent jobs in photographs.", "/projects");
 
 export default function Projects() {
   return (
@@ -35,7 +35,7 @@ export default function Projects() {
       <section className="section section-alt" id="record">
         <div className="wrap">
           <h2 className="h1" data-reveal>Timeline</h2>
-          <p className="lede mt-5 mb-12 max-w-[50ch]" data-reveal>Twenty three projects named by Loftus or by their owners. Filter by type, owner or period.</p>
+          <p className="lede mt-5 mb-12 max-w-[50ch]" data-reveal>Twelve projects named by Loftus or by their owners. Filter by type, owner or period.</p>
           <RecordIndex variant="timeline" />
         </div>
       </section>

@@ -4,7 +4,7 @@ import Sequence from "@/components/Sequence";
 import Speed from "@/components/Speed";
 import { firm, record, studies, services, careers } from "@/lib/site";
 
-const byYear = [2026, 2025, 2019, 2018, 2017, 2016, 2015];
+const byYear = [2026, 2025];
 
 export default function Home() {
   const ua = studies.find((s) => s.slug === "university-avenue")!;

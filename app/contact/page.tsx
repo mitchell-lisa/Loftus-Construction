@@ -5,7 +5,7 @@ import { firm } from "@/lib/site";
 import { role } from "@/lib/alloc";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("Contact and bid requests", "Call (856) 786-6607 or send a bid request to Loftus Construction in King of Prussia, Pennsylvania.", "/contact");
+export const metadata = meta("Contact and bid requests", "Call (484) 808-4226 or send a bid request to Loftus Construction in King of Prussia, Pennsylvania.", "/contact");
 
 export default function Contact() {
   return (
@@ -31,7 +31,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6" data-reveal>
-            <h2 className="h2">Request a bid</h2>
+            <h2 className="h2">Request bid submission information</h2>
             <p className="mt-3 mb-8 muted">Tell us the structure, the owner and the bid date.</p>
             <RfqForm />
           </div>

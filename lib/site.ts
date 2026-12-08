@@ -8,9 +8,9 @@ export const firm = {
   descriptor: "Engineers and Contractors",
   founded: 1994,
   founder: "Kevin J. Loftus",
-  phone: "(856) 786-6607",
-  phoneHref: "tel:+18567866607",
-  fax: "(856) 786-6641",
+  phone: "(484) 808-4226",
+  phoneHref: "tel:+14848084226",
+  fax: "(484) 684-6494",
   email: "kloftus@loftusconstruction.com",
   careersEmail: "kdivece@loftusconstruction.com",
   careersContact: "Karin DiVece",
@@ -67,7 +67,7 @@ export const teamGroups: { name: string; people: { name: string; title: string; 
     name: "Administration and Finance",
     people: [
       { name: "Justin Platt, CPA", title: "Controller" },
-      { name: "Karin DiVece", title: "Office Manager" },
+      { name: "Karin DiVece", title: "Business Manager" },
       { name: "Brooke Zerbe", title: "Finance Manager" },
       { name: "Karen Semko", title: "Administrative Assistant" },
       { name: "Natalie Hagen", title: "Administrative Assistant" },
@@ -158,23 +158,12 @@ export type Rec = {
   study?: string;
 };
 
-// 23 entries. Every one is named by Loftus or a public record. Unknown fields stay null.
+// 12 entries. Every one is named by Loftus or a public record. Unknown fields stay null.
 export const record: Rec[] = [
   { slug: "university-avenue", study: "university-avenue", name: "University Avenue Bridge over the Schuylkill River", type: "Rehabilitation", caps: ["bridges", "rehab"], owner: null, ownerGroup: "Not published", location: "Philadelphia, PA", state: "PA", year: 2026, when: "Photographed July to October 2026", value: null, structure: "Steel girders, open grated deck, stone piers", note: "New steel grating set, checked and fastened panel by panel on the riveted span." },
   { slug: "brownsville-road", study: "brownsville-road", name: "Brownsville Road over Neshaminy Creek", type: "Bridge replacement", caps: ["bridges", "foundations"], owner: null, ownerGroup: "Not published", location: null, state: null, year: 2026, when: "October 2024 to April 2026", value: null, structure: "Concrete deck on piers", note: "Old bridge out, abutments rebuilt, new deck poured April 23, 2026." },
   { slug: "st-peters-road", study: "st-peters-road", name: "St. Peters Road retaining wall", type: "Retaining wall", caps: ["walls"], owner: null, ownerGroup: "Not published", location: null, state: null, year: 2026, when: "May 2025 to May 2026", value: null, structure: "Retaining wall with guide rail", note: "A failing wall and dropping lane rebuilt along a wooded slope." },
   { slug: "headquarters-road", name: "Headquarters Road bridge rehabilitation", type: "Rehabilitation", caps: ["bridges", "rehab"], owner: "Tinicum Township, Bucks County", ownerGroup: "Municipal and county", location: "Tinicum Township, PA", state: "PA", year: 2025, when: "Awarded August 2025", value: 2300000, approx: true, structure: null, note: "Awarded after competitive bidding among seven firms." },
-  { slug: "sr-52", name: "SR 52 masonry bridge rehabilitation", type: "Masonry arch", caps: ["rehab"], owner: null, ownerGroup: "Not published", location: null, state: null, year: 2019, when: "Awarded June 2019", value: 3439000, structure: "Seven span masonry arch", note: "Full restoration of a seven span masonry arch structure." },
-  { slug: "main-street", name: "Main Street bridge over East Penn and SEPTA railroads", type: "Rehabilitation", caps: ["bridges", "rehab"], owner: null, ownerGroup: "Not published", location: null, state: "PA", year: 2019, when: "Awarded June 2019", value: 4695000, structure: "135 foot truss", note: "Full restoration of a 135 foot truss bridge over an active rail facility." },
-  { slug: "sr-13-group-t", name: "SR 13 masonry arch rehabilitation, Group T", type: "Masonry arch", caps: ["rehab"], owner: null, ownerGroup: "Not published", location: null, state: null, year: 2019, when: "ASHE award April 2019", value: null, structure: "Masonry arch, late 1600s", note: "ASHE Delaware Valley Project of the Year. Loftus describes it as the oldest bridge in the United States." },
-  { slug: "group-7", name: "Group 7 bridges rehabilitation", type: "Masonry arch", caps: ["rehab"], owner: "PennDOT District 6", ownerGroup: "PennDOT", location: "District 6-0", state: "PA", year: 2018, when: "Awarded February 2018", value: 7220000, structure: "Eight masonry arch bridges", note: "Rehabilitation of eight masonry arch bridges across District 6-0." },
-  { slug: "group-s", name: "Group S bridges rehabilitation", type: "Rehabilitation", caps: ["bridges", "rehab"], owner: "PennDOT District 6", ownerGroup: "PennDOT", location: "District 6-0", state: "PA", year: 2017, when: "Awarded June 2017", value: 7296296, structure: "Nine bridges of various types", note: "Rehabilitation of nine bridges of various types across District 6-0." },
-  { slug: "group-r", name: "Group R bridges rehabilitation", type: "Rehabilitation", caps: ["rehab"], owner: "PennDOT District 6", ownerGroup: "PennDOT", location: "District 6-0", state: "PA", year: 2017, when: "Awarded March 2017", value: 5505505, structure: "Eight bridges", note: "Rehabilitation and latex overlay of eight bridges." },
-  { slug: "ashmead-road", name: "Ashmead Road bridge", type: "Rehabilitation", caps: ["rehab"], owner: null, ownerGroup: "Not published", location: "Cheltenham Township, PA", state: "PA", year: 2016, when: "Reopened December 2016", value: null, structure: null, note: "Latex concrete overlay and structural repairs, reopened after a six week detour." },
-  { slug: "41st-street", name: "41st Street bridge over Amtrak and SEPTA", type: "Bridge replacement", caps: ["bridges"], owner: "City of Philadelphia", ownerGroup: "City of Philadelphia", location: "Philadelphia, PA", state: "PA", year: 2016, when: "April 2015 to November 2016", value: 10735000, structure: "Two span steel girder", note: "Opened after 18 months of construction and almost twenty years closed. Steel erected May 14, 2015." },
-  { slug: "adams-avenue", name: "Adams Avenue bridge", type: "Masonry arch", caps: ["rehab", "foundations"], owner: null, ownerGroup: "Not published", location: null, state: null, year: 2016, when: "Reopened November 2016", value: null, structure: "Three barrel masonry arch", note: "Severe underpinning of the footings and shifting arch barrels changed the scope. Reopened after six months." },
-  { slug: "country-lakes-dam", name: "Country Lakes Dam", type: "Dam", caps: ["dams"], owner: "Pemberton Township", ownerGroup: "Municipal and county", location: "Pemberton Township, NJ", state: "NJ", year: 2015, when: "July 2014 to December 2015", value: 6148976, structure: "Dams 1 and 3", note: "Traffic restored over Dams 1 and 3, ahead of schedule despite changes, weather and flooding." },
-  { slug: "willow-grove-avenue", name: "Willow Grove Avenue bridge", type: "Bridge replacement", caps: ["bridges"], owner: "City of Philadelphia", ownerGroup: "City of Philadelphia", location: "Philadelphia, PA", state: "PA", year: 2015, when: "Completed January 2015", value: 3250000, structure: "Three span steel over SEPTA", note: "Reconstruction of a three span steel bridge over SEPTA tracks." },
   { slug: "db-155", name: "PA Turnpike bridge replacement DB-155", type: "Bridge replacement", caps: ["bridges"], owner: "Pennsylvania Turnpike Commission", ownerGroup: "PA Turnpike", location: "Willow Grove, PA", state: "PA", year: null, when: null, value: 12880527, structure: null, note: null },
   { slug: "nb-142", name: "PA Turnpike bridge replacement NB-142", type: "Bridge replacement", caps: ["bridges"], owner: "Pennsylvania Turnpike Commission", ownerGroup: "PA Turnpike", location: "Lansdale, PA", state: "PA", year: null, when: null, value: 12327393, structure: null, note: null },
   { slug: "henry-avenue", name: "Henry Avenue bridge over Wissahickon Creek", type: "Rehabilitation", caps: ["bridges", "rehab"], owner: "PennDOT District 6", ownerGroup: "PennDOT", location: "Philadelphia, PA", state: "PA", year: null, when: null, value: 12306782, structure: null, note: null },
@@ -189,7 +178,6 @@ export const recordTypes = Array.from(new Set(record.map((r) => r.type)));
 export const ownerGroups = ["PennDOT", "PA Turnpike", "City of Philadelphia", "Municipal and county", "Private", "Not published"] as const;
 export const periods = [
   { key: "2020s", label: "2020s", test: (r: Rec) => (r.year ?? 0) >= 2020 },
-  { key: "2015-2019", label: "2015 to 2019", test: (r: Rec) => (r.year ?? 0) >= 2015 && (r.year ?? 0) < 2020 },
   { key: "undated", label: "Further work", test: (r: Rec) => r.year === null },
 ];
 

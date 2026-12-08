@@ -5,7 +5,7 @@ export function schema(url: string) {
     "@type": "GeneralContractor",
     name: firm.legalName,
     url,
-    telephone: "+18567866607",
+    telephone: firm.phoneHref.replace("tel:",""),
     faxNumber: firm.fax,
     email: firm.email,
     foundingDate: String(firm.founded),

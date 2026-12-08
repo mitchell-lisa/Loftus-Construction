@@ -37,7 +37,7 @@ function Next({ s }: { s: Study }) {
           <p className="muted">Next project</p>
           <Link href={`/projects/${n.slug}`} className="display next-title">{n.name}</Link>
         </div>
-        <Link href="/projects" className="link">All 23 projects</Link>
+        <Link href="/projects" className="link">All 12 projects</Link>
       </div>
     </section>
   );
