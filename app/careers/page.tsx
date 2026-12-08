@@ -40,7 +40,8 @@ export default function Careers() {
 
       <section className="section">
         <div className="wrap">
-          <h2 className="h2 max-w-[22ch]" data-reveal>People stay. In 2019 the company honored crew and staff for these years of service.</h2>
+          <h2 className="h2" data-reveal>People stay.</h2>
+          <p className="lede mt-6 max-w-[46ch]" data-reveal>In 2026 the company honored staff and crew members for the following years of service.</p>
           <ul className="service-years mt-12" data-reveal>
             {careers.service.map((s) => (
               <li key={s.years}>

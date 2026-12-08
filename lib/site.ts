@@ -117,10 +117,11 @@ export const careers = {
   philosophy: "Grow From Within",
   path: ["Field engineer", "Project engineer", "Project manager", "Estimator"],
   service: [
-    { years: 20, roles: "Carpenters" },
-    { years: 15, roles: "Shop manager and lead carpenter" },
-    { years: 10, roles: "Project manager and foreman" },
-    { years: 5, roles: "Project manager" },
+    { years: 30, roles: "Foreman" },
+    { years: 25, roles: "Business Manager, Administrative Assistant" },
+    { years: 15, roles: "Carpenter" },
+    { years: 10, roles: "Laborer/Carpenter, Operator" },
+    { years: 5, roles: "Sr Project Engineer, Foreman, 2 Carpenters, Carpenter Apprentice" },
   ],
 };
 

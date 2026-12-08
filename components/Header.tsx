@@ -34,7 +34,7 @@ export default function Header() {
     <header className={`site-header ${overlay ? "is-overlay" : ""} ${scrolled ? "is-scrolled" : ""}`}>
       <div className="wrap header-row">
         <Link href="/" aria-label={`${firm.shortName}, home`} className="header-logo">
-          <Logo white={white} className="h-[34px] w-auto lg:h-[44px]" />
+          <Logo white={white} className="h-[46px] w-auto lg:h-[54px] xl:h-[62px]" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="header-nav">
@@ -61,7 +61,7 @@ export default function Header() {
 
       <div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open} className="menu fixed inset-0 z-50 h-[100dvh] w-screen overflow-y-auto lg:hidden">
         <div className="wrap header-row">
-          <Logo white={theme.menuWhite} className="h-[34px] w-auto" />
+          <Logo white={theme.menuWhite} className="h-[46px] w-auto" />
           <button type="button" onClick={() => setOpen(false)} className="menu-btn">
             Close
             <span aria-hidden className="relative block h-6 w-6">
