@@ -1,13 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "./layout";
-
+import { record } from "@/lib/site";
+import { siteUrl } from "@/lib/launch";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return ["", "/projects", "/capabilities", "/about", "/team", "/careers", "/contact", "/privacy", "/terms", "/accessibility", ...record.map((r) => `/projects/${r.slug}`)].map((p) => ({ url: siteUrl + p }));
 }

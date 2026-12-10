@@ -1,82 +1,121 @@
 @import "tailwindcss";
+@import "./base.css";
 
-/*
-  Palette sampled from Loftus Construction's own material.
-  girder and steel come from their photography, slate and steel-grey are the
-  two colors already present in their existing stylesheet.
-*/
-@theme {
-  --color-girder: #191d21;
-  --color-girder-soft: #232830;
-  --color-slate: #364f6d;
-  --color-slate-deep: #2a3e56;
-  --color-steel: #aab1b9;
-  --color-concrete: #d3d3d3;
-  --color-chalk: #f4f3f0;
-  --color-ink: #24282d;
-  --color-ink-soft: #5b6169;
-
-  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-}
-
+/* Direction B, Sequence. Charcoal throughout, chalk type, Archivo over Source Serif. */
 :root {
-  --ink-muted: #5b6169;
-  --hairline: #d8d6d0;
-  /* Height of the pinned bar. Header.tsx keeps this current from the live
-     element; this value is only what the first paint scrolls against. */
-  --header-h: 96px;
+  --bg: #18191b; --fg: #e9e7e2; --fg-2: #d6d3cc; --head: #f3f1ec; --muted: #9a9890;
+  --line: #34353a; --line-strong: #4a4b51; --panel: #1f2023; --field: #222327;
+  --accent: #e9e7e2; --accent-2: #ffffff; --on-accent: #18191b; --link: #f3f1ec;
+  --deep: #0f1011; --on-deep: #f3f1ec;
+  --display: var(--f-display), "Helvetica Neue", Arial, sans-serif; --body: var(--f-body), Georgia, serif;
+  --dw: 600; --dt: none; --dls: -0.03em; --dlh: 1;
+  --quote-w: 500;
+  --hdr-bg: rgba(24,25,27,.92); --hdr-fg: #f3f1ec; --hdr-line: #2c2d31;
+  --menu-bg: #111214; --menu-fg: #f3f1ec; --menu-line: rgba(255,255,255,.14);
+  --foot-bg: #0f1011; --foot-fg: #e9e7e2; --foot-line: rgba(255,255,255,.12);
 }
-
-@media (min-width: 1024px) {
-  :root {
-    --header-h: 76px;
-  }
+@layer components {
+.site-header { backdrop-filter: blur(10px); }
+.header-nav, .menu-btn, .btn, .chip, .filter-label, .fact, .facts, .cap-jobs-h, .foot-h, .filter-count, .rtable th { font-family: var(--display); }
+.seq { position: relative; }
+.seq-stick { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: hidden; background: #0d0e0f; }
+.seq-frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; z-index: 0; pointer-events: none; }
+.seq-frame.on { opacity: 1; z-index: 1; }
+.seq-frame img { transform: scale(1.04); animation: seqKen 28s ease-in-out alternate infinite; will-change: transform; }
+@keyframes seqKen { from { transform: scale(1.04); } to { transform: scale(1); } }
+.seq-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(13,14,15,.9) 0%, rgba(13,14,15,.58) 34%, rgba(13,14,15,.16) 62%, rgba(13,14,15,.22) 100%), linear-gradient(0deg, rgba(13,14,15,.78) 0%, rgba(13,14,15,.28) 36%, rgba(13,14,15,.12) 70%, rgba(13,14,15,.28) 100%); }
+.seq-copy { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(28px, 5vw, 64px); }
+.seq-title { font-size: clamp(40px, 6vw, 96px); max-width: 11ch; color: #f3f1ec; }
+.seq-stage { max-width: 520px; }
+.seq-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.seq-steps li { border-top: 2px solid rgba(255,255,255,.25); padding-top: 10px; opacity: .55; transition: opacity .5s, border-color .5s; font-family: var(--display); }
+.seq-steps li.on, .seq-steps li.done { opacity: 1; border-color: #f3f1ec; }
+.seq-date { display: block; font-size: 12px; }
+.seq-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.seq-text { margin-top: 20px; font-size: 20px; line-height: 1.4; min-height: 2.8em; }
+.seq-bar { margin-top: 16px; height: 1px; background: rgba(255,255,255,.2); }
+.seq-bar span { display: block; height: 100%; background: #f3f1ec; transform-origin: left; }
+.seq-link { display: inline-block; margin-top: 18px; font-family: var(--display); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1024px) { .seq-name { font-size: 16px; } .seq-date { font-size: 13px; } .seq-steps li { padding-top: 12px; } }
+@media (max-width: 639px) { .seq-name { font-size: 12px; } .seq-date { font-size: 11px; } .seq-text { font-size: 17px; } }
+.flow { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 1024px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+.flow-step { background: var(--panel); padding: clamp(28px, 3.4vw, 48px); transition: background .3s; }
+.flow-step:hover { background: #26272b; }
+.flow-list li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.years { border-top: 1px solid var(--line); }
+.years-row { display: grid; gap: 10px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .years-row { grid-template-columns: 220px 1fr; gap: 40px; align-items: baseline; } }
+.years-y { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; color: var(--head); }
+.years-list { display: flex; flex-wrap: wrap; gap: 6px 28px; font-family: var(--display); font-size: 19px; }
+.years-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.studyrows li { border-top: 1px solid var(--line); }
+.studyrow { display: grid; gap: 24px; padding: 36px 0; }
+@media (min-width: 1024px) { .studyrow { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; } }
+.tl-y { color: var(--head); }
+/* Case: sticky chapter text */
+@media (min-width: 1024px) { .case-sticky .chapter-text { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }  }
+.case-lead { max-width: none; }
+.page-head-photo { padding-inline: 0; }
 }
-
-html {
-  -webkit-text-size-adjust: 100%;
+@layer components {
+@media (max-width: 639px) {
+  .seq-steps { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .seq-frame { inset: 0 0 auto 0; height: 60%; }
+  .seq-shade { background: linear-gradient(180deg, rgba(13,14,15,.78) 0%, rgba(13,14,15,.2) 26%, rgba(13,14,15,0) 42%, rgba(13,14,15,.6) 54%, #0d0e0f 61%, #0d0e0f 100%); }
 }
-
-/* Every anchor target clears the pinned bar, plus a little air. */
-[id] {
-  scroll-margin-top: calc(var(--header-h) + 12px);
 }
-
-body {
-  background: var(--color-chalk);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  text-wrap: balance;
-  letter-spacing: -0.005em;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-slate);
-  outline-offset: 3px;
-}
-
-.tnum {
-  font-variant-numeric: tabular-nums;
-}
-
+/* Loftus blue from the logo. #0000C8 is for fills (call band, buttons, chips) with white type.
+   On charcoal it reads at about 1.5 to 1, so text and lines use a lighter tint of the same hue,
+   --brand-text / --brand-hi #8B95FF, which is at least 5.8 to 1 on panel and 6.5 to 1 on the page ground. */
+:root { --brand: #0000c8; --brand-hover: #1414e0; --brand-hi: #8b95ff; --brand-text: #8b95ff; --accent: #0000c8; --accent-2: #1414e0; --on-accent: #ffffff; }
+@layer components {
+::selection { background: var(--brand); color: #fff; }
+:focus-visible { outline-color: var(--brand-hi); }
+.btn { background: var(--brand); color: #fff; letter-spacing: .01em; }
+.btn:hover { background: var(--brand-hover); transform: translateY(-1px); }
+.btn-light { background: #fff; color: var(--brand); }
+.btn-light:hover { background: #eef0ff; }
+.link { text-decoration-color: var(--brand-hi); }
+.link:hover { color: #fff; }
+/* Speed lines, as in the wordmark */
+.speed { display: grid; gap: 5px; width: 72px; }
+.speed > span { display: block; height: 3px; background: var(--brand-hi); transform-origin: left; }
+.speed > span:nth-child(2) { width: 78%; }
+.speed > span:nth-child(3) { width: 56%; }
+.speed-white > span { background: #fff; }
+.seq-speed { margin-bottom: 28px; width: clamp(64px, 7vw, 104px); }
+.seq-speed > span { animation: speedIn 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.seq-speed > span:nth-child(2) { animation-delay: .12s; }
+.seq-speed > span:nth-child(3) { animation-delay: .24s; }
+@keyframes speedIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-  }
+  .seq-speed > span { animation: none; }
+  .seq-frame { transition: none; }
+  .seq-frame img { animation: none; transform: none; }
 }
+.seq-steps li.on, .seq-steps li.done { border-color: var(--brand-hi); }
+.seq-bar span { background: var(--brand-hi); }
+/* Blue band */
+.section-brand { background: var(--brand); color: #fff; }
+.section-brand h2, .section-brand .contact-big { color: #fff; }
+.section-brand .link { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+/* Team */
+.team-grid { display: grid; gap: 32px 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(4, 1fr); gap: 56px 32px; } }
+.team-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--panel); }
+.team-plate { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(14px, 2vw, 24px); background: linear-gradient(160deg, #0a0ab0 0%, var(--brand) 55%, #00008f 100%); }
+.team-initials { font-family: var(--display); font-weight: 600; font-size: clamp(48px, 9vw, 120px); line-height: .9; letter-spacing: -0.04em; color: #fff; align-self: flex-end; }
+.team-speed > span { background: rgba(255,255,255,.85); }
+.team-card .person-role { font-family: var(--display); font-size: 15px; }
+}
+@layer components {
+.team-section { padding-top: clamp(48px, 6vw, 88px); }
+.section-brand .contact-big { font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.02em; }
+.nav-phone { border-color: var(--brand-hi) !important; }
+.nav-phone:hover { background: var(--brand); border-color: var(--brand) !important; color: #fff; }
+}
+
+.seq-frame .hero-open { object-position: 85% 50%; }
+@media (min-width: 640px) { .seq-frame .hero-open { object-position: 50% 0%; } }

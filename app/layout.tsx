@@ -1,75 +1,42 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Source_Serif_4 } from "next/font/google";
+const display = Archivo({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--f-display", display: "swap" });
+const body = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], variable: "--f-body", display: "swap" });
 import "./globals.css";
-import { business, addressLine } from "@/lib/business";
-import { localBusinessSchema } from "@/lib/schema";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
+import { schema } from "@/lib/schema";
+import { firm } from "@/lib/site";
+import { theme } from "@/lib/theme";
+import { live, siteUrl } from "@/lib/launch";
+import { ogImage } from "@/lib/meta";
 
-const sourceSerif = localFont({
-  src: [
-    { path: "../public/fonts/SourceSerif4-400.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/SourceSerif4-600.woff2", weight: "600", style: "normal" },
-  ],
-  variable: "--font-source-serif",
-  display: "swap",
-});
+const SITE_URL = siteUrl;
 
-const archivo = localFont({
-  src: "../public/fonts/Archivo-latin.woff2",
-  variable: "--font-archivo",
-  weight: "400 700",
-  display: "swap",
-});
-
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://loftus-construction.vercel.app";
-
-const title = `${business.legalName} | Heavy civil bridge construction, ${business.city} NJ`;
-const description =
-  "Heavy civil contractor in Cinnaminson, New Jersey. Bridges, culverts, retaining walls, foundations, structural rehabilitation and dams for PennDOT, the Pennsylvania Turnpike Commission, NJDOT, NJ Transit and the City of Philadelphia since 1994.";
+export const viewport: Viewport = { themeColor: "#18191b" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title,
-  description,
+  metadataBase: new URL(siteUrl),
+  title: { default: `${firm.legalName} | Bridges and heavy civil construction since 1994`, template: `%s | ${firm.legalName}` },
+  description: "Heavy civil engineers and contractors in King of Prussia, Pennsylvania, since 1994. Bridges, rehabilitation, retaining walls, foundations, culverts and dams.",
+  openGraph: { title: `${firm.legalName} | Bridges and heavy civil construction since 1994`, description: "Heavy civil engineers and contractors in King of Prussia, Pennsylvania, since 1994.", url: "/", siteName: firm.legalName, type: "website", locale: "en_US", images: [ogImage] },
+  twitter: { card: "summary_large_image", images: [ogImage.url] },
   alternates: { canonical: "/" },
-  // Demo status keeps every route out of the index.
-  robots:
-    business.status === "demo"
-      ? { index: false, follow: false, nocache: true }
-      : { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: business.legalName,
-    title,
-    description,
-    locale: "en_US",
-    images: [
-      {
-        url: "/images/strasburg-railroad-bridge.webp",
-        width: 1140,
-        height: 355,
-        alt: "Completed main track bridge replacement for the Strasburg Railroad at Gap, Pennsylvania",
-      },
-    ],
-  },
-  twitter: { card: "summary_large_image", title, description },
-  other: { "geo.placename": addressLine },
+  robots: live ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${archivo.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} dir-${theme.key}`} suppressHydrationWarning>
       <body>
-        {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema(SITE_URL)),
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a href="#content" className="skip">Skip to content</a>
+        <Header />
+        <main id="content" tabIndex={-1} className="outline-none">{children}</main>
+        <Footer />
+        <Reveal />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(SITE_URL)) }} />
       </body>
     </html>
   );

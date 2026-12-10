@@ -1,37 +1,49 @@
-import { Flank } from "./Rule";
-import { business } from "@/lib/business";
+import Link from "next/link";
+import { firm, nav, prequalifications } from "@/lib/site";
+import { theme } from "@/lib/theme";
+import Logo from "./Logo";
+import { live } from "@/lib/launch";
 
 export default function Footer() {
   return (
-    <footer className="bg-girder text-steel">
-      <div className="mx-auto max-w-6xl px-5 pb-28 pt-12 lg:pb-12">
-        <Flank tone="dark" className="mb-1">
-          <p className="text-[16px] font-semibold text-white">{business.legalName}</p>
-        </Flank>
-        <p className="mt-1 text-[15px]">{business.descriptor}</p>
-        <p className="mt-4 text-[15px]">
-          {business.street}, {business.city}, {business.state} {business.zip}
-        </p>
-        <p className="mt-1 text-[15px]">
-          <a href={business.phoneHref} className="inline-block py-1 text-white hover:underline">
-            {business.phone}
-          </a>
-          {business.fax ? <span className="text-steel">, fax {business.fax}</span> : null}
-        </p>
-        <p className="mt-1 text-[15px]">
-          <a href={`mailto:${business.email}`} className="inline-block py-1 text-white hover:underline">
-            {business.email}
-          </a>
-        </p>
-
-        {business.status === "demo" ? (
-          <p className="mt-8 max-w-[62ch] border-t border-white/12 pt-5 text-[13.5px] leading-relaxed text-steel">
-            This page is a speculative preview built by {business.builder.name}. It is
-            not the official website of {business.legalName} and was not commissioned by
-            the company, and carries no forms. The company logo appears here to
-            identify the business and will be removed on request.
+    <footer className="site-footer">
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
+        <div className="lg:col-span-4">
+          <Logo white={theme.footerWhite} className="h-[40px] w-auto" />
+          <p className="brand-line foot-brand">{firm.tagline}</p>
+          <p className="mt-4 max-w-[34ch] foot-muted">Heavy civil construction from <span className="whitespace-nowrap">King of Prussia,</span> Pennsylvania, since {firm.founded}.</p>
+        </div>
+        <div className="lg:col-span-3">
+          <p className="foot-h">Office</p>
+          <address className="not-italic">
+            {firm.street}<br />{firm.city}, {firm.state} {firm.zip}
+          </address>
+          <p className="mt-4">
+            <a href={firm.phoneHref} className="foot-link">{firm.phone}</a><br />
+            <span className="foot-muted">Fax {firm.fax}</span><br />
+            <a href={`mailto:${firm.email}`} className="foot-link break-all">{firm.email}</a>
           </p>
-        ) : null}
+        </div>
+        <div className="lg:col-span-2">
+          <p className="foot-h">Site</p>
+          <ul className="space-y-1">
+            {nav.map((n) => <li key={n.href}><Link href={n.href} className="foot-link">{n.label}</Link></li>)}
+          </ul>
+        </div>
+        <div className="lg:col-span-3">
+          <p className="foot-h">Prequalified with</p>
+          <p className="foot-muted text-[14px] leading-relaxed">{prequalifications.slice(0, 7).join(", ")} and more.</p>
+          <Link href="/about#prequalifications" className="foot-link mt-2 inline-block text-[14px]">Full list</Link>
+        </div>
+      </div>
+      <div className="wrap foot-base flex flex-col gap-2 py-6 text-[13px] lg:flex-row lg:items-center lg:justify-between">
+        <p>{firm.legalName}, {firm.descriptor}</p>
+        <ul className="foot-legal">
+          <li><Link href="/privacy" className="foot-link">Privacy Policy</Link></li>
+          <li><Link href="/terms" className="foot-link">Terms of Use</Link></li>
+          <li><Link href="/accessibility" className="foot-link">Accessibility</Link></li>
+        </ul>
+        {live ? <p>Site by MJL Collective</p> : <p>Design preview by MJL Collective. Not the live site.</p>}
       </div>
     </footer>
   );
