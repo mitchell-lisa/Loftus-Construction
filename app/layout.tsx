@@ -37,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(SITE_URL)) }} />
+        <script defer src="/_vercel/insights/script.js"></script>
       </body>
     </html>
   );
